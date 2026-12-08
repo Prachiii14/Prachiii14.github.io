@@ -166,6 +166,7 @@ h1 .line:nth-child(2) > span { animation-delay: .12s; }
 .ranchi-pin { width: 22px; height: 22px; border-radius: 50%; background: var(--pink); border: 3px solid var(--ink); box-shadow: 0 0 0 0 rgba(255,198,224,.9); animation: ping 2.4s ease-out infinite; }
 @keyframes ping { to { box-shadow: 0 0 0 18px rgba(255,198,224,0); } }
 .leaflet-container { font-family: var(--body); }
+.leaflet-tile-pane { filter: grayscale(.85) brightness(1.05) contrast(.92); } /* keeps the map quiet next to the pastel page */
 .leaflet-popup-content-wrapper { border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
 
 @media (max-width: 720px) {
@@ -402,10 +403,9 @@ h1 .line:nth-child(2) > span { animation-delay: .12s; }
   }
   var spot = [23.3441, 85.3096];
   var map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView(spot, 12);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
-    subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   var pin = L.divIcon({ className: "", html: '<div class="ranchi-pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
   L.marker(spot, { icon: pin, title: "Ranchi" }).addTo(map).bindPopup("<strong>Ranchi, Jharkhand</strong><br>where I code from").openPopup();
