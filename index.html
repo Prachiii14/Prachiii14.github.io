@@ -194,6 +194,20 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
 .js .project.reveal.in .tags li { opacity: 1; transform: none; transition: opacity .4s, transform .5s cubic-bezier(.3,1.6,.5,1); transition-delay: calc(.25s + var(--i, 0) * 70ms); }
 .btn { transition: transform .2s ease-out, background .2s, color .2s, box-shadow .2s; }
 
+/* back to top, toast, print */
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 9; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: var(--lilac); color: #1f1b3d; font: 700 1.3rem/1 var(--body); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; opacity: 0; transform: translateY(14px) scale(.8); pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.3,1.6,.5,1); }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 11; transform: translate(-50%, 20px); background: var(--ink); color: var(--paper); padding: 8px 18px; border-radius: 999px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media print {
+  .nav, .progress, .to-top, .toast, .cursor-ring, .marquee, .contours, .filters, .map, .theme-toggle { display: none !important; }
+  .js .reveal, .js .project.reveal .tags li { opacity: 1 !important; transform: none !important; }
+  .project { break-inside: avoid; }
+  :root, :root[data-theme="dark"] { --paper: #fff; --white: #fff; --ink: #000; --muted: #333; }
+  body { background: #fff; }
+}
+
 /* skills ticker */
 .marquee { width: 100vw; margin-left: calc(50% - 50vw); background: var(--lemon); border-block: 2px solid var(--ink); overflow: hidden; padding: 12px 0; }
 .marquee .track { display: flex; width: max-content; animation: scroll 32s linear infinite; }
@@ -498,11 +512,15 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
       <p>I'm happy to talk about backend, GIS or AI projects. Email is the quickest way to reach me.</p>
       <div class="hero-links">
         <a class="btn solid" href="mailto:prachisinha005@gmail.com">prachisinha005@gmail.com</a>
+        <button type="button" class="btn" id="copy-mail">Copy email</button>
         <a class="btn" href="https://github.com/Prachiii14">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/prachi-sinha-289abb283">LinkedIn</a>
       </div>
     </section>
   </main>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">&uarr;</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer>Designed and built by Prachi Sinha in Ranchi, with HTML, CSS and a little JavaScript.</footer>
 </div>
@@ -649,6 +667,21 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
     });
   }
   function calm0() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+  // back to top
+  var top = document.getElementById("to-top");
+  window.addEventListener("scroll", function () { top.classList.toggle("show", window.scrollY > 700); }, { passive: true });
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  // copy email
+  var toast = document.getElementById("toast"), tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("show"); }, 2000); }
+  document.getElementById("copy-mail").addEventListener("click", function () {
+    var mail = "prachisinha005@gmail.com";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mail).then(function () { say("Email copied"); }, function () { say(mail); });
+    } else { say(mail); }
+  });
 
   // project filter
   var chips = document.querySelectorAll(".chip");
