@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prachi Sinha | Python developer and GIS</title>
+<meta name="description" content="Prachi Sinha, trainee programmer in Ranchi. Python, Django, FastAPI, PostgreSQL, QGIS and GDAL. Projects and contact.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prachi Sinha | Python developer and GIS">
+<meta property="og:description" content="Trainee programmer in Ranchi. Python, Django, FastAPI, QGIS and AI projects with live demos.">
+<meta property="og:url" content="https://prachiii14.github.io/">
+<meta property="og:image" content="https://prachiii14.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffc6e0' stroke='%231f1b3d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root {
+  --paper: #f6f7fb;
+  --white: #ffffff;
+  --ink: #1f1b3d;
+  --muted: #5d5a78;
+  --line: #e0e1ee;
+  --lilac: #cdbdff;
+  --mint: #bdeed8;
+  --lemon: #fff08a;
+  --pink: #ffc6e0;
+  --focus: #5b3df5;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+
+/* nav */
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-weight: 600; }
+.nav a { text-decoration: none; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { padding: 4px 0; background: linear-gradient(var(--lilac), var(--lilac)) 0 100% / 0 40% no-repeat; transition: background-size .2s; }
+.nav ul a:hover { background-size: 100% 40%; }
+
+/* hero */
+.hero { position: relative; padding: 56px 0 84px; overflow: hidden; }
+.contours { position: absolute; right: -90px; top: -30px; width: min(640px, 92vw); height: auto; z-index: 0; pointer-events: none; }
+.contours g { fill: none; stroke: var(--lilac); stroke-width: 1.6; }
+.contours path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 2.2s cubic-bezier(.3,.7,.2,1) both; }
+.contours path:nth-child(2n) { animation-delay: .12s; }
+.contours path:nth-child(3n) { animation-delay: .24s; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hero-inner { position: relative; z-index: 1; }
+h1 { font: 800 clamp(3.4rem, 11vw, 8rem)/.92 var(--display); letter-spacing: -.04em; margin: 0 0 26px; text-transform: lowercase; }
+.lede { font-size: clamp(1.2rem, 2.6vw, 1.55rem); line-height: 1.45; max-width: 24em; margin: 0 0 28px; font-weight: 500; }
+.pin { display: inline-flex; align-items: center; gap: 10px; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 7px 16px 7px 12px; font-weight: 600; font-size: .95rem; transform: rotate(-2deg); }
+.pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--pink); border: 2px solid var(--ink); display: inline-block; }
+.pin span { color: var(--muted); font-weight: 500; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--ink); font-weight: 600; text-decoration: none; background: var(--white); transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-2px); background: var(--lemon); }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: var(--focus); color: #fff; }
+
+/* sections */
+section { padding: 64px 0; }
+h2 { font: 800 clamp(2rem, 5vw, 3rem)/1.05 var(--display); letter-spacing: -.03em; margin: 0 0 28px; text-transform: lowercase; }
+h3 { font: 700 1.35rem/1.2 var(--display); letter-spacing: -.01em; margin: 0; }
+.about p { max-width: 38em; margin: 0 0 16px; }
+
+/* tags */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.tags li { padding: 3px 12px; border-radius: 999px; font-size: .9rem; font-weight: 500; background: var(--lilac); }
+.tags li:nth-child(4n+2) { background: var(--mint); }
+.tags li:nth-child(4n+3) { background: var(--lemon); }
+.tags li:nth-child(4n+4) { background: var(--pink); }
+
+/* projects */
+.note { margin: -14px 0 24px; color: var(--muted); font-size: .95rem; }
+.project { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; padding: 28px 0; border-top: 2px solid var(--ink); }
+.project:last-child { border-bottom: 2px solid var(--ink); }
+.project p { margin: 8px 0 14px; max-width: 38em; color: var(--muted); }
+.project .links { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; font-weight: 600; padding-top: 4px; }
+.project .links a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--lilac); }
+.project .links a:hover { text-decoration-color: var(--ink); }
+.project .body { min-width: 0; }
+
+/* experience */
+.job { display: grid; grid-template-columns: 11rem 1fr; gap: 6px 32px; padding: 26px 0; border-top: 2px solid var(--ink); }
+.job:last-child { border-bottom: 2px solid var(--ink); }
+.when { color: var(--muted); font-weight: 600; }
+.job ul { margin: 12px 0 0; padding-left: 1.1em; }
+.job li { margin-bottom: 6px; max-width: 40em; }
+.org { color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; }
+.skills h3 { font-size: 1.1rem; margin-bottom: 10px; }
+
+/* contact */
+.contact { padding-bottom: 96px; }
+.contact p { max-width: 30em; margin: 0 0 22px; font-size: 1.2rem; }
+footer { border-top: 2px solid var(--ink); padding: 22px 0 40px; color: var(--muted); font-size: .95rem; }
+
+
+/* ---------- motion ---------- */
+.progress { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: var(--focus); transform-origin: left; transform: scaleX(0); z-index: 10; }
+
+/* hero: the name rises line by line, then the rest settles in once */
+h1 .line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+h1 .line > span { display: block; animation: rise .95s cubic-bezier(.2,.8,.2,1) both; }
+h1 .line:nth-child(2) > span { animation-delay: .12s; }
+@keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
+.hero-inner > :not(h1) { animation: settle .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero-inner > .lede { animation-delay: .35s; }
+.hero-inner > .pin { animation-name: drop; animation-duration: .9s; animation-delay: .55s; }
+.hero-inner > .hero-links { animation-delay: .7s; }
+@keyframes settle { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-26px) rotate(-2deg); } 55% { opacity: 1; transform: translateY(5px) rotate(-2deg); } 78% { transform: translateY(-2px) rotate(-2deg); } 100% { opacity: 1; transform: rotate(-2deg); } }
+
+/* the contour map drifts slowly and leans toward the pointer */
+.contours { translate: var(--px, 0) var(--py, 0); transition: translate .6s ease-out; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+@keyframes drift { from { transform: rotate(-2.5deg) scale(1); } to { transform: rotate(2.5deg) scale(1.05); } }
+
+/* skills ticker */
+.marquee { width: 100vw; margin-left: calc(50% - 50vw); background: var(--lemon); border-block: 2px solid var(--ink); overflow: hidden; padding: 12px 0; }
+.marquee .track { display: flex; width: max-content; animation: scroll 32s linear infinite; }
+.marquee span { font: 800 1.5rem/1 var(--display); letter-spacing: -.02em; padding: 0 22px; white-space: nowrap; }
+.marquee span::after { content: "\2726"; margin-left: 44px; font-weight: 400; }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* scroll reveal (only when scripts run, so no-JS visitors see everything) */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* projects: a colour sweep fills the row, the title steps forward, tags hop */
+@media (hover: hover) {
+  .project { position: relative; isolation: isolate; }
+  .project::before { content: ""; position: absolute; inset: 0 -16px; background: var(--white); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); border-radius: 14px; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.8,.2,1); z-index: -1; }
+  .project:hover::before, .project:focus-within::before { transform: scaleX(1); }
+  .project h3 { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .project:hover h3, .project:focus-within h3 { transform: translateX(10px); }
+  .project:hover p, .project:focus-within p { color: var(--ink); }
+  .project .tags li { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .project:hover .tags li { transform: translateY(-3px) rotate(-2deg); }
+  .project:hover .tags li:nth-child(even) { transform: translateY(-3px) rotate(2deg); }
+  .project:hover .tags li:nth-child(2) { transition-delay: .04s; }
+  .project:hover .tags li:nth-child(3) { transition-delay: .08s; }
+  .project:hover .tags li:nth-child(4) { transition-delay: .12s; }
+  .project:hover .links a { text-decoration-color: var(--ink); }
+}
+.tags li { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.skills .tags li:hover { transform: translateY(-3px) rotate(-3deg); }
+
+
+.shot { grid-column: 1 / -1; margin: 14px 0 0; }
+.shot img { display: block; width: 100%; max-height: 340px; object-fit: cover; object-position: top; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); }
+.map { height: 380px; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; background: var(--white); z-index: 0; }
+.map a { color: var(--ink); }
+.map-note { margin: 22px 0 0; }
+.ranchi-pin { width: 22px; height: 22px; border-radius: 50%; background: var(--pink); border: 3px solid var(--ink); box-shadow: 0 0 0 0 rgba(255,198,224,.9); animation: ping 2.4s ease-out infinite; }
+@keyframes ping { to { box-shadow: 0 0 0 18px rgba(255,198,224,0); } }
+.leaflet-container { font-family: var(--body); }
+.leaflet-popup-content-wrapper { border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
+
+@media (max-width: 720px) {
+  .map { height: 300px; box-shadow: 5px 5px 0 var(--ink); }
+  .job { grid-template-columns: 1fr; }
+  .project { grid-template-columns: 1fr; }
+  .project .links { flex-direction: row; gap: 18px; align-items: flex-start; }
+  .nav ul { gap: 14px; font-size: .95rem; }
+  .hero { padding-top: 28px; }
+  .contours { right: -170px; top: -40px; opacity: .8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .progress { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="nav">
+    <a href="#top" aria-label="Prachi Sinha, home">prachi sinha</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#work">work</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <svg class="contours" viewBox="0 0 600 500" aria-hidden="true" focusable="false"><g><path d="M336.1,250.0C337.5,251.6 338.5,253.6 338.6,255.3C338.7,257.1 338.0,259.0 336.8,260.5C335.7,262.0 333.6,263.3 331.7,264.3C329.9,265.4 327.5,266.1 325.6,266.8C323.7,267.6 321.8,268.1 320.1,268.8C318.4,269.4 317.0,270.2 315.4,270.9C313.8,271.5 312.3,272.4 310.6,272.9C309.0,273.4 307.2,273.9 305.4,274.0C303.6,274.2 301.8,274.0 300.0,273.8C298.2,273.5 296.6,273.0 294.9,272.6C293.2,272.2 291.7,271.8 290.0,271.5C288.2,271.3 286.5,271.2 284.5,271.1C282.5,270.9 280.1,270.9 278.0,270.6C275.8,270.2 273.3,269.7 271.5,268.7C269.7,267.8 268.0,266.4 267.1,264.9C266.3,263.3 266.1,261.3 266.5,259.5C266.9,257.8 268.2,255.8 269.3,254.2C270.4,252.6 272.2,251.3 273.2,250.0C274.3,248.7 275.3,247.8 275.7,246.6C276.1,245.5 275.9,244.4 275.7,243.1C275.5,241.7 274.7,240.1 274.5,238.5C274.3,236.8 274.0,234.9 274.4,233.2C274.7,231.5 275.6,229.7 276.8,228.3C278.0,227.0 279.8,225.9 281.6,225.0C283.4,224.2 285.6,223.7 287.6,223.3C289.6,222.9 291.7,222.7 293.8,222.5C295.9,222.3 297.9,222.1 300.0,222.2C302.1,222.2 304.2,222.2 306.2,222.6C308.1,223.0 310.2,223.6 311.8,224.6C313.4,225.6 314.8,227.1 315.8,228.6C316.8,230.0 317.3,231.9 317.7,233.5C318.2,235.0 318.1,236.6 318.5,237.9C318.9,239.1 319.2,240.0 320.1,240.9C321.1,241.8 322.5,242.3 324.2,243.1C325.9,243.9 328.4,244.7 330.3,245.8C332.3,247.0 334.7,248.4 336.1,250.0Z" pathLength="1"/><path d="M371.9,250.0C373.8,253.1 374.7,257.0 374.1,260.2C373.5,263.5 371.0,266.8 368.3,269.5C365.7,272.1 361.5,274.3 358.0,276.2C354.5,278.1 350.5,279.5 347.2,281.0C343.9,282.6 341.0,283.9 338.1,285.5C335.2,287.1 332.7,288.9 329.8,290.4C326.9,291.9 323.9,293.6 320.7,294.6C317.5,295.6 313.9,296.3 310.5,296.5C307.0,296.7 303.4,296.2 300.0,295.8C296.6,295.4 293.4,294.6 290.1,294.1C286.7,293.6 283.6,293.3 280.0,293.1C276.3,292.9 272.4,293.2 268.3,293.0C264.2,292.7 259.4,292.7 255.3,291.7C251.2,290.7 246.7,289.2 243.7,287.0C240.8,284.7 238.4,281.4 237.6,278.2C236.8,274.9 237.6,270.8 238.9,267.4C240.2,264.0 243.2,260.4 245.3,257.5C247.5,254.6 250.3,252.3 251.8,250.0C253.2,247.7 254.0,245.9 254.0,243.6C254.0,241.4 252.6,239.1 251.8,236.3C250.9,233.5 249.1,230.1 248.7,226.8C248.3,223.5 248.1,219.7 249.1,216.6C250.1,213.4 252.2,210.3 254.8,207.9C257.4,205.5 261.1,203.6 264.6,202.1C268.2,200.5 272.3,199.6 276.2,198.7C280.0,197.8 284.0,197.1 288.0,196.6C291.9,196.0 296.0,195.4 300.0,195.4C304.0,195.5 308.3,195.6 312.0,196.6C315.8,197.7 319.6,199.4 322.5,201.7C325.4,203.9 327.7,207.1 329.4,210.1C331.1,213.1 331.7,216.7 332.6,219.6C333.5,222.4 333.6,225.1 334.8,227.2C336.0,229.2 337.4,230.5 339.9,232.0C342.4,233.4 346.1,234.2 349.9,235.8C353.6,237.4 358.6,239.0 362.3,241.4C365.9,243.8 369.9,246.9 371.9,250.0Z" pathLength="1"/><path d="M408.4,250.0C410.1,254.7 409.6,260.3 407.6,264.8C405.6,269.4 400.9,273.8 396.5,277.5C392.1,281.1 386.2,284.0 381.3,286.7C376.5,289.5 371.6,291.7 367.3,294.2C363.1,296.8 359.6,299.4 355.8,302.0C351.9,304.6 348.5,307.7 344.3,310.1C340.2,312.5 335.6,314.9 330.8,316.3C326.0,317.7 320.6,318.4 315.5,318.7C310.3,319.0 305.1,318.3 300.0,317.9C294.9,317.6 290.2,316.8 285.0,316.7C279.8,316.5 274.7,316.8 268.9,316.9C263.1,317.0 256.6,317.8 250.3,317.4C243.9,317.0 236.6,316.5 230.8,314.5C225.0,312.5 219.1,309.3 215.7,305.3C212.3,301.3 210.4,295.7 210.3,290.5C210.3,285.3 212.8,279.2 215.2,274.1C217.7,269.1 222.2,264.4 225.0,260.3C227.8,256.3 230.8,253.3 231.9,250.0C232.9,246.7 232.4,244.1 231.4,240.5C230.4,237.0 227.4,233.2 225.7,228.8C224.0,224.5 221.5,219.2 221.1,214.4C220.7,209.5 221.3,204.1 223.3,199.6C225.3,195.2 229.1,191.0 233.2,187.7C237.4,184.4 242.9,181.9 248.1,179.7C253.4,177.4 259.1,175.8 264.8,174.2C270.4,172.6 276.1,171.1 282.0,170.1C287.9,169.1 294.0,168.0 300.0,168.1C306.0,168.3 312.4,168.9 317.8,170.9C323.3,172.9 328.6,176.2 332.6,179.9C336.6,183.7 339.5,188.9 341.8,193.4C344.1,197.8 344.8,202.9 346.5,206.7C348.1,210.4 349.0,213.6 351.6,216.1C354.3,218.6 357.8,219.9 362.4,221.8C367.1,223.7 373.7,224.9 379.5,227.3C385.4,229.8 392.7,232.8 397.5,236.5C402.3,240.3 406.8,245.3 408.4,250.0Z" pathLength="1"/><path d="M444.3,250.0C444.8,256.3 441.8,263.3 437.9,269.0C434.1,274.8 427.1,280.0 421.1,284.5C415.2,289.0 408.0,292.5 402.3,296.2C396.5,300.0 391.5,303.2 386.6,306.9C381.8,310.6 378.1,314.7 373.4,318.5C368.8,322.3 364.3,326.6 358.8,329.8C353.4,332.9 347.1,335.8 340.7,337.6C334.3,339.3 327.2,339.9 320.4,340.4C313.6,340.9 306.8,340.2 300.0,340.3C293.2,340.4 286.7,340.4 279.5,341.0C272.3,341.5 264.7,342.8 256.6,343.4C248.4,344.0 239.0,345.1 230.4,344.3C221.9,343.4 212.2,341.9 205.3,338.3C198.4,334.8 192.0,329.2 188.8,323.0C185.6,316.9 185.1,308.6 186.2,301.4C187.3,294.2 191.9,286.2 195.3,279.8C198.8,273.4 204.3,267.8 207.0,262.8C209.7,257.9 211.7,254.3 211.7,250.0C211.6,245.7 209.0,242.0 206.6,237.1C204.1,232.2 199.5,226.7 197.1,220.7C194.8,214.7 192.2,207.7 192.3,201.4C192.4,195.0 194.4,188.3 197.7,182.8C201.0,177.3 206.7,172.5 212.4,168.3C218.1,164.1 225.2,161.0 232.0,157.9C238.9,154.8 246.0,152.1 253.3,149.7C260.6,147.2 268.1,144.6 275.9,143.1C283.7,141.6 292.1,140.3 300.0,140.8C307.9,141.3 316.4,143.0 323.4,146.3C330.3,149.5 336.9,154.8 341.8,160.1C346.7,165.4 350.0,172.5 353.0,178.1C356.1,183.8 357.3,189.6 360.2,193.9C363.1,198.2 365.6,201.1 370.4,203.8C375.2,206.4 381.7,207.5 388.9,209.9C396.0,212.2 405.7,214.1 413.4,217.7C421.1,221.3 430.0,226.0 435.1,231.4C440.2,236.7 443.8,243.7 444.3,250.0Z" pathLength="1"/><path d="M478.0,250.0C476.5,257.8 470.5,265.9 464.7,272.7C458.8,279.5 449.8,285.2 442.7,290.6C435.5,296.0 428.0,300.2 421.8,305.1C415.7,309.9 410.9,314.5 405.8,319.5C400.7,324.5 396.6,330.1 391.2,335.0C385.7,339.9 379.9,345.2 373.0,349.0C366.2,352.8 358.2,355.8 350.2,357.9C342.2,360.0 333.5,360.6 325.1,361.5C316.8,362.5 308.6,362.5 300.0,363.5C291.4,364.6 283.0,366.1 273.5,367.6C264.0,369.2 253.6,371.9 242.9,372.8C232.2,373.7 219.7,374.8 209.2,373.0C198.7,371.2 187.4,367.7 179.8,362.1C172.3,356.5 166.4,347.8 164.1,339.3C161.7,330.7 163.3,319.8 165.7,310.7C168.0,301.6 174.4,292.2 178.3,284.7C182.2,277.1 187.5,271.0 189.3,265.3C191.2,259.5 191.1,255.3 189.3,250.0C187.4,244.7 182.3,239.6 178.5,233.2C174.7,226.9 168.9,219.4 166.4,211.9C163.8,204.4 162.1,195.7 163.2,188.2C164.3,180.6 168.1,173.0 173.0,166.6C177.9,160.2 185.3,154.8 192.5,149.8C199.7,144.7 208.1,140.6 216.3,136.5C224.5,132.4 232.9,128.3 241.8,124.9C250.7,121.5 260.1,117.8 269.8,116.0C279.5,114.2 290.2,113.0 300.0,114.3C309.8,115.5 320.1,118.9 328.5,123.6C336.8,128.3 344.2,135.8 350.0,142.5C355.8,149.2 359.4,157.6 363.5,163.9C367.7,170.2 370.0,176.0 374.8,180.2C379.6,184.4 385.0,186.7 392.5,189.3C400.0,191.9 410.2,192.8 420.0,195.8C429.8,198.7 442.2,201.9 451.1,207.0C460.1,212.0 469.1,218.9 473.6,226.0C478.0,233.2 479.4,242.2 478.0,250.0Z" pathLength="1"/><path d="M508.4,250.0C504.4,259.2 495.5,268.2 487.8,275.9C480.1,283.6 469.9,289.9 462.1,296.2C454.3,302.5 447.2,307.7 441.0,313.7C434.9,319.7 430.6,325.9 425.2,332.2C419.8,338.5 415.2,345.5 408.7,351.4C402.3,357.3 394.9,363.1 386.6,367.4C378.3,371.7 368.6,374.7 359.1,377.2C349.7,379.7 339.7,380.6 329.8,382.5C320.0,384.3 310.5,385.9 300.0,388.3C289.5,390.7 278.9,394.4 266.9,397.1C254.9,399.9 241.3,403.8 228.0,404.7C214.8,405.7 199.5,405.9 187.4,402.6C175.4,399.2 163.1,392.8 155.6,384.6C148.1,376.5 143.7,364.4 142.5,353.4C141.3,342.4 145.2,329.1 148.6,318.4C151.9,307.7 159.1,297.5 162.7,289.1C166.3,280.7 170.0,274.4 170.1,267.9C170.1,261.4 167.0,256.5 163.1,250.0C159.3,243.5 151.8,236.8 146.9,228.9C142.0,221.0 136.1,211.7 134.0,202.7C132.0,193.8 132.0,183.8 134.6,175.2C137.2,166.7 143.1,158.5 149.6,151.2C156.1,144.0 165.0,138.0 173.5,132.0C181.9,126.0 191.1,120.6 200.6,115.3C210.1,109.9 219.7,104.3 230.2,99.9C240.7,95.6 252.2,91.1 263.8,89.4C275.4,87.7 288.5,87.3 300.0,89.7C311.5,92.1 323.4,97.5 333.0,103.7C342.5,110.0 350.4,119.3 357.2,127.0C364.0,134.7 368.2,143.5 373.9,149.8C379.6,156.1 384.1,160.9 391.6,164.6C399.1,168.3 408.2,169.4 418.9,171.9C429.6,174.4 443.7,175.7 455.8,179.6C467.9,183.5 482.2,188.6 491.4,195.5C500.7,202.3 508.5,211.8 511.3,220.8C514.1,229.9 512.3,240.8 508.4,250.0Z" pathLength="1"/><path d="M535.1,250.0C528.6,260.5 517.2,270.1 508.1,278.7C499.1,287.3 488.7,294.2 480.8,301.5C472.9,308.8 466.7,315.3 460.7,322.6C454.7,329.9 450.8,337.8 445.0,345.2C439.2,352.7 433.5,360.8 425.8,367.4C418.2,373.9 409.0,379.9 399.3,384.6C389.6,389.3 378.4,392.2 367.6,395.4C356.9,398.6 345.9,400.6 334.7,403.9C323.4,407.2 312.5,411.0 300.0,415.3C287.5,419.5 274.2,425.6 259.6,429.5C245.0,433.3 228.0,438.0 212.4,438.4C196.8,438.7 179.2,437.1 166.1,431.5C153.0,425.9 140.8,416.0 133.9,404.9C127.0,393.8 124.6,378.5 124.6,365.2C124.7,351.8 130.4,336.9 134.0,325.0C137.7,313.1 144.4,302.7 146.6,293.7C148.8,284.7 149.6,278.4 147.2,271.1C144.9,263.8 138.2,257.8 132.4,250.0C126.5,242.2 117.3,233.5 112.1,224.1C106.8,214.6 101.8,203.5 101.0,193.3C100.1,183.1 102.6,172.2 107.0,162.8C111.4,153.4 119.5,144.7 127.5,136.7C135.4,128.7 145.3,121.7 154.8,114.6C164.4,107.5 174.2,100.5 184.8,93.9C195.5,87.3 206.4,80.0 218.7,75.1C230.9,70.2 244.6,65.4 258.1,64.2C271.7,63.0 286.9,64.2 300.0,68.0C313.1,71.8 326.1,79.5 336.7,87.1C347.3,94.6 355.6,105.2 363.7,113.1C371.7,121.1 377.1,129.2 385.1,134.7C393.1,140.2 400.7,143.2 411.5,146.0C422.4,148.8 436.0,148.9 450.0,151.5C464.0,154.1 481.8,156.3 495.6,161.6C509.3,167.0 524.2,174.7 532.7,183.7C541.2,192.8 546.4,204.9 546.8,215.9C547.2,227.0 541.5,239.5 535.1,250.0Z" pathLength="1"/><path d="M558.2,250.0C549.6,261.6 536.6,271.8 526.9,281.3C517.2,290.8 507.5,298.5 499.9,307.0C492.4,315.4 487.4,323.5 481.6,332.0C475.8,340.6 471.6,350.0 465.1,358.4C458.5,366.8 451.2,375.6 442.1,382.6C433.1,389.6 422.1,395.4 411.0,400.5C400.0,405.6 387.7,408.8 375.9,413.1C364.0,417.5 352.4,421.2 339.8,426.6C327.1,431.9 314.7,438.7 300.0,445.0C285.3,451.3 269.0,459.7 251.7,464.2C234.5,468.8 214.2,473.3 196.6,472.3C179.0,471.3 159.8,466.7 146.3,458.3C132.8,449.9 121.6,435.9 115.6,422.0C109.6,408.0 109.5,389.7 110.3,374.6C111.2,359.4 117.7,343.6 120.7,331.0C123.7,318.4 128.3,308.3 128.1,299.0C127.9,289.6 124.6,283.1 119.4,274.9C114.2,266.8 104.2,259.3 96.8,250.0C89.3,240.7 79.6,229.9 74.8,218.9C70.1,207.9 67.2,195.3 68.2,184.0C69.2,172.6 74.5,161.2 80.8,151.0C87.1,140.7 96.9,131.7 106.2,122.7C115.4,113.8 125.7,105.6 136.2,97.2C146.6,88.8 157.0,79.9 168.9,72.2C180.7,64.5 193.4,56.1 207.4,51.0C221.5,45.9 237.6,41.7 253.0,41.6C268.5,41.4 285.5,44.8 300.0,50.1C314.5,55.5 328.1,65.2 339.8,73.5C351.4,81.8 360.2,92.5 369.9,99.8C379.5,107.1 387.0,113.3 397.9,117.3C408.8,121.3 420.8,121.9 435.4,123.7C450.0,125.5 468.6,124.9 485.7,128.1C502.8,131.2 523.3,135.2 537.8,142.5C552.4,149.9 566.3,160.7 573.1,172.2C579.9,183.7 581.3,198.6 578.8,211.5C576.3,224.5 566.9,238.4 558.2,250.0Z" pathLength="1"/><path d="M578.7,250.0C568.5,262.7 555.3,273.4 545.6,283.9C536.0,294.4 527.8,303.2 520.8,312.9C513.9,322.6 509.8,332.3 503.8,342.1C497.9,351.9 492.8,362.4 485.1,371.5C477.3,380.6 467.9,389.5 457.4,396.8C446.9,404.1 434.2,409.6 422.0,415.3C409.8,421.1 397.0,425.2 384.3,431.2C371.5,437.2 359.4,443.7 345.4,451.5C331.3,459.2 317.0,469.4 300.0,477.6C283.0,485.8 263.3,495.9 243.6,500.4C223.8,505.0 200.5,508.0 181.5,504.9C162.4,501.7 142.5,493.2 129.2,481.6C115.8,470.0 106.4,451.9 101.3,435.3C96.3,418.7 98.0,398.4 98.9,382.1C99.8,365.7 105.8,350.1 106.8,337.3C107.9,324.5 108.9,315.1 105.4,305.4C101.9,295.8 93.9,288.8 85.8,279.6C77.7,270.3 65.1,261.0 56.8,250.0C48.6,239.0 39.7,226.1 36.3,213.6C32.8,201.1 33.0,187.2 36.3,174.9C39.5,162.6 47.6,150.7 55.8,139.6C63.9,128.6 74.9,118.9 85.1,108.9C95.3,98.8 105.8,89.1 117.1,79.4C128.3,69.6 139.5,59.0 152.8,50.5C166.1,42.0 180.9,33.0 196.9,28.4C212.9,23.7 231.6,21.2 248.7,22.5C265.9,23.8 284.4,29.8 300.0,36.4C315.6,43.0 329.5,54.1 342.3,62.4C355.0,70.6 364.6,80.0 376.4,85.7C388.2,91.4 398.8,94.5 413.3,96.5C427.8,98.4 444.9,96.6 463.5,97.5C482.1,98.5 505.4,98.0 524.9,102.3C544.5,106.5 566.5,113.3 580.8,123.1C595.1,133.0 606.4,147.4 610.8,161.5C615.1,175.6 612.1,192.9 606.8,207.7C601.4,222.4 588.9,237.3 578.7,250.0Z" pathLength="1"/><path d="M597.8,250.0C587.0,263.7 574.8,275.1 565.8,286.7C556.9,298.3 550.6,308.5 544.2,319.6C537.8,330.6 534.0,341.9 527.4,352.7C520.8,363.5 513.9,374.8 504.6,384.3C495.3,393.9 483.5,402.4 471.5,410.0C459.5,417.5 445.7,423.0 432.6,429.8C419.6,436.6 406.8,442.4 393.3,450.7C379.8,458.9 367.2,468.9 351.7,479.3C336.1,489.6 319.4,503.2 300.0,512.7C280.6,522.2 257.5,533.0 235.4,536.5C213.4,540.1 187.8,540.3 167.8,534.2C147.8,528.1 128.3,514.9 115.5,500.1C102.7,485.2 95.3,463.6 90.9,445.0C86.5,426.4 89.2,405.2 89.1,388.5C89.1,371.8 92.6,357.1 90.6,344.6C88.6,332.1 84.4,323.4 77.1,313.5C69.7,303.6 57.0,295.6 46.5,285.0C35.9,274.4 21.9,262.8 13.7,250.0C5.6,237.2 -1.1,222.2 -2.5,208.3C-3.8,194.3 -0.0,179.4 5.6,166.1C11.2,152.9 21.7,140.5 31.3,128.6C41.0,116.7 52.4,105.9 63.4,94.6C74.3,83.3 84.9,71.7 97.2,60.8C109.4,49.9 121.9,37.8 137.0,29.1C152.1,20.3 169.5,11.9 187.6,8.3C205.7,4.8 226.7,4.7 245.4,7.7C264.1,10.8 283.5,19.2 300.0,26.6C316.5,34.1 330.5,45.3 344.5,52.4C358.5,59.6 369.5,66.2 384.0,69.4C398.6,72.5 413.2,71.7 431.7,71.4C450.3,71.1 473.0,67.1 495.4,67.7C517.8,68.4 545.1,69.1 566.2,75.2C587.4,81.3 609.2,91.6 622.3,104.4C635.3,117.2 642.9,135.3 644.4,151.9C645.8,168.6 638.6,188.0 630.8,204.4C623.0,220.7 608.6,236.3 597.8,250.0Z" pathLength="1"/><path d="M617.2,250.0C606.7,264.7 596.7,277.0 588.8,289.9C581.0,302.7 576.4,314.7 570.2,327.0C564.0,339.3 559.5,352.1 551.7,363.7C543.8,375.3 534.4,386.8 523.3,396.6C512.1,406.4 498.2,414.4 484.9,422.5C471.6,430.5 457.3,436.5 443.7,444.8C430.2,453.2 417.8,461.8 403.6,472.7C389.4,483.6 375.9,497.6 358.7,510.4C341.4,523.2 321.8,539.3 300.0,549.4C278.2,559.4 251.7,569.2 227.7,570.7C203.8,572.2 176.8,568.2 156.5,558.6C136.2,549.0 117.9,531.0 105.9,513.2C93.8,495.3 88.3,471.2 83.9,451.5C79.5,431.8 81.7,411.2 79.4,394.9C77.1,378.6 76.4,365.7 70.3,353.8C64.1,341.9 54.0,333.8 42.6,323.3C31.3,312.9 14.5,303.3 2.3,291.1C-10.0,278.9 -24.0,264.7 -31.1,250.0C-38.2,235.3 -41.5,218.4 -40.3,203.0C-39.1,187.7 -31.8,172.0 -24.0,157.7C-16.2,143.4 -4.1,130.5 6.6,117.4C17.3,104.4 28.7,92.1 40.3,79.5C52.0,66.8 62.9,53.3 76.5,41.5C90.1,29.7 104.7,17.0 122.0,8.7C139.2,0.4 159.7,-6.4 179.9,-8.2C200.1,-10.1 223.1,-7.2 243.1,-2.5C263.1,2.2 282.7,12.5 300.0,19.9C317.3,27.3 331.3,37.1 346.9,42.0C362.4,46.9 375.6,49.3 393.3,49.3C411.1,49.3 430.7,44.2 453.6,41.9C476.4,39.5 504.6,34.2 530.3,35.2C555.9,36.3 585.9,39.4 607.5,48.1C629.2,56.7 649.3,71.3 660.2,87.2C671.2,103.2 674.4,124.7 673.0,143.8C671.6,162.8 660.9,183.8 651.6,201.5C642.3,219.2 627.6,235.3 617.2,250.0Z" pathLength="1"/><path d="M638.4,250.0C629.2,265.8 621.9,279.3 615.3,293.5C608.6,307.7 605.1,321.5 598.5,335.0C592.0,348.6 585.7,362.5 576.1,374.7C566.5,387.0 554.1,398.3 541.1,408.3C528.1,418.3 512.4,426.0 498.3,434.9C484.1,443.8 470.0,451.2 456.2,461.7C442.4,472.3 430.4,484.4 415.5,498.3C400.5,512.1 385.6,530.0 366.4,544.7C347.2,559.3 324.2,576.8 300.0,586.1C275.8,595.5 246.3,602.5 220.9,600.9C195.6,599.4 168.2,590.0 148.1,576.7C127.9,563.4 111.6,541.1 100.1,520.9C88.6,500.8 84.5,475.7 79.1,456.0C73.8,436.2 73.7,417.5 67.9,402.4C62.2,387.3 55.6,376.6 44.7,365.4C33.8,354.1 17.4,346.1 2.4,334.8C-12.6,323.5 -32.3,311.8 -45.3,297.7C-58.4,283.5 -70.7,266.6 -75.9,250.0C-81.1,233.4 -80.6,214.8 -76.8,198.0C-73.0,181.2 -62.6,164.8 -53.1,149.4C-43.6,134.0 -30.9,120.0 -19.5,105.6C-8.1,91.3 3.0,77.1 15.5,63.2C28.0,49.2 40.0,34.1 55.4,21.9C70.9,9.8 88.6,-2.7 108.4,-9.8C128.1,-16.9 151.9,-20.9 174.1,-20.7C196.4,-20.4 220.8,-14.3 241.8,-8.4C262.8,-2.5 282.0,8.5 300.0,14.7C318.0,21.0 332.2,27.7 349.7,29.3C367.2,30.9 383.4,28.0 404.9,24.5C426.3,20.9 451.5,11.9 478.5,8.1C505.4,4.3 538.5,-1.0 566.6,1.4C594.6,3.8 625.6,10.5 646.7,22.3C667.8,34.2 684.8,53.3 693.1,72.4C701.4,91.5 700.4,115.9 696.6,137.0C692.8,158.1 680.1,180.1 670.4,198.9C660.7,217.7 647.5,234.2 638.4,250.0Z" pathLength="1"/></g></svg>
+      <div class="hero-inner">
+        <h1 aria-label="prachi sinha"><span class="line" aria-hidden="true"><span>prachi</span></span><span class="line" aria-hidden="true"><span>sinha</span></span></h1>
+        <p class="lede">Trainee programmer at Sparrow Softech. I write Python and Django, and I like anything that ends up on a map.</p>
+        <div class="pin"><i></i>Ranchi, India <span>23.34°N 85.31°E</span></div>
+        <div class="hero-links">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn" href="Prachi_Sinha_Resume.pdf" download>Download resume</a>
+          <a class="btn" href="mailto:prachisinha005@gmail.com">Email me</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>python</span><span>django</span><span>fastapi</span><span>postgresql</span><span>qgis</span><span>gdal</span><span>react</span><span>flutter</span><span>rag</span><span>gemini</span>
+        <span>python</span><span>django</span><span>fastapi</span><span>postgresql</span><span>qgis</span><span>gdal</span><span>react</span><span>flutter</span><span>rag</span><span>gemini</span>
+      </div>
+    </div>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">hi, i'm prachi</h2>
+      <p>I build backends in Python, Django and FastAPI, and I work with spatial data in QGIS, GDAL and PostGIS. At Sparrow Softech I maintain a Django and PostgreSQL system and build Flutter apps. I also added speech-to-text with the Gemini and Grok APIs to one of our Django apps.</p>
+      <p>I finished my BCA at Amity University Jharkhand (CGPA 8.18) and I'm now doing an MCA at Manipal Academy of Higher Education.</p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">projects</h2>
+      <p class="note">Live demos run on free hosting, so the first load can take up to a minute.</p>
+
+      <article class="project">
+        <div class="body">
+          <h3>Job Application Tracker</h3>
+          <p>A kanban board for job hunting with reminders and a dashboard. Paste a job email and it finds the company, role and deadline, and flags scam warning signs. It also suggests resume rewrites using only what is already in your resume.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>Gemini API</li></ul>
+        </div>
+        <div class="links"><a href="https://jobtracker-web-fkpx.onrender.com/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Prachiii14">GitHub</a></div>
+              <figure class="shot"><img src="images/job-tracker.png" alt="Job Application Tracker board with applications in columns" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>RAG Document Assistant</h3>
+          <p>Upload PDF, Word or text files and ask questions about them. Every answer comes with the passages it was based on.</p>
+          <ul class="tags"><li>FastAPI</li><li>ChromaDB</li><li>Gemini API</li><li>RAG</li></ul>
+        </div>
+        <div class="links"><a href="https://rag-document-assistant-qpwz.onrender.com/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Prachiii14">GitHub</a></div>
+              <figure class="shot"><img src="images/rag-assistant.png" alt="RAG Document Assistant answering a question with sources" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>Geospatial Change Detection</h3>
+          <p>Finds new buildings, demolitions and land-use changes by comparing satellite or aerial images, and produces georeferenced results for GIS maps.</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>QGIS</li><li>GDAL</li><li>Rasterio</li><li>OpenCV</li></ul>
+        </div>
+        <div class="links"><a href="https://github.com/Prachiii14/geospatial-change-detection">GitHub</a></div>
+              <figure class="shot"><img src="images/change-detection.png" alt="Change detection result on a satellite image" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>Study Planner</h3>
+          <p>A study planning web app with a FastAPI backend and a React frontend, running on Render with a Supabase Postgres database.</p>
+          <ul class="tags"><li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Supabase</li></ul>
+        </div>
+        <div class="links"><a href="https://studyplanner-web-3jzk.onrender.com/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Prachiii14">GitHub</a></div>
+              <figure class="shot"><img src="images/study-planner.png" alt="Study Planner app" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>Ranchi Map Query</h3>
+          <p>A map project for asking location questions about Ranchi.</p>
+          <ul class="tags"><li>Python</li><li>GIS</li></ul>
+        </div>
+        <div class="links"><a href="https://ranchi-map-query.onrender.com/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Prachiii14/ranchi-map-query">GitHub</a></div>
+              <figure class="shot"><img src="images/ranchi-map.png" alt="Ranchi Map Query app" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      </article>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">work</h2>
+
+      <div class="job">
+        <div class="when">Jun 2026 to now</div>
+        <div>
+          <h3>Trainee Programmer</h3>
+          <div class="org">Sparrow Softech Pvt. Ltd., Ranchi</div>
+          <ul>
+            <li>Maintain and debug the Python and Django backend of Sparrow Office (SSOffice) on PostgreSQL.</li>
+            <li>Built backend features for eLegalMetrology and worked on the Nanded eMunicipal application.</li>
+            <li>Added AI voice-to-text to Django workflows using WebKit speech recognition with the Grok and Gemini APIs.</li>
+            <li>Built Flutter mobile apps with API and WebView integration.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Jun to Aug 2025</div>
+        <div>
+          <h3>GIS / Software Engineer, internship</h3>
+          <div class="org">Ranchi Smart City</div>
+          <ul>
+            <li>Built GIS applications with QGIS and GDAL for mapping and spatial data.</li>
+            <li>Made dashboards and website pages with Power BI, HTML, CSS, JavaScript and Python.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">skills</h2>
+      <div class="skills">
+        <div><h3>Languages</h3><ul class="tags"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Dart</li><li>SQL</li></ul></div>
+        <div><h3>Backend and data</h3><ul class="tags"><li>Django</li><li>Django REST Framework</li><li>FastAPI</li><li>PostgreSQL</li><li>PostGIS</li><li>Supabase</li></ul></div>
+        <div><h3>Frontend and mobile</h3><ul class="tags"><li>React</li><li>Next.js</li><li>Flutter</li><li>HTML</li><li>CSS</li></ul></div>
+        <div><h3>Geospatial</h3><ul class="tags"><li>QGIS</li><li>GDAL</li><li>Rasterio</li><li>Spatial analysis</li></ul></div>
+        <div><h3>AI</h3><ul class="tags"><li>Gemini API</li><li>Grok API</li><li>LLMs</li><li>RAG</li><li>Vector databases</li><li>Speech-to-text</li></ul></div>
+        <div><h3>Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Power BI</li></ul></div>
+      </div>
+    </section>
+
+    <section id="map" aria-labelledby="map-h">
+      <h2 id="map-h">based in ranchi</h2>
+      <div id="ranchi-map" class="map" role="region" aria-label="Map of Ranchi, Jharkhand">
+        <noscript><a href="https://www.openstreetmap.org/#map=12/23.3441/85.3096">Open Ranchi on OpenStreetMap</a></noscript>
+      </div>
+      <p class="note map-note">Click the map to zoom with the scroll wheel.</p>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">say hi</h2>
+      <p>I'm happy to talk about backend, GIS or AI projects. Email is the quickest way to reach me.</p>
+      <div class="hero-links">
+        <a class="btn solid" href="mailto:prachisinha005@gmail.com">prachisinha005@gmail.com</a>
+        <a class="btn" href="https://github.com/Prachiii14">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/prachi-sinha-289abb283">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Prachi Sinha, Ranchi. Built by hand with HTML and CSS.</footer>
+</div>
+
+<script>
+(function () {
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // scroll reveal
+  var targets = document.querySelectorAll(".about h2, .about p, #projects h2, .project, #work h2, .job, #skills h2, .skills > div, .contact h2, .contact p, .contact .hero-links, #map h2");
+  targets.forEach(function (el) {
+    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty("--d", Math.min(i, 4) * 0.07 + "s");
+    el.classList.add("reveal");
+  });
+  if (calm || !("IntersectionObserver" in window)) {
+    targets.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  // scroll progress bar
+  var bar = document.querySelector(".progress"), ticking = false;
+  function update() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+
+  // contour map leans toward the pointer (mouse only)
+  var map = document.querySelector(".contours");
+  if (!calm && map && window.matchMedia("(hover: hover)").matches) {
+    window.addEventListener("pointermove", function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 36, y = (e.clientY / window.innerHeight - 0.5) * 24;
+      map.style.setProperty("--px", x.toFixed(1) + "px");
+      map.style.setProperty("--py", y.toFixed(1) + "px");
+    }, { passive: true });
+  }
+})();
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("ranchi-map");
+  if (!el) return;
+  if (!window.L) { // the map library did not load (blocked or offline): show a plain link instead
+    el.innerHTML = '<p style="padding:24px;margin:0"><a href="https://www.openstreetmap.org/#map=12/23.3441/85.3096">Open Ranchi, Jharkhand on OpenStreetMap</a></p>';
+    return;
+  }
+  var spot = [23.3441, 85.3096];
+  var map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView(spot, 12);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    maxZoom: 18,
+    subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  var pin = L.divIcon({ className: "", html: '<div class="ranchi-pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
+  L.marker(spot, { icon: pin, title: "Ranchi" }).addTo(map).bindPopup("<strong>Ranchi, Jharkhand</strong><br>where I code from").openPopup();
+  map.on("click", function () { map.scrollWheelZoom.enable(); });
+  map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+  setTimeout(function () { map.invalidateSize(); }, 900); // after the reveal animation moves the box
+})();
+</script>
+</body>
+</html>
