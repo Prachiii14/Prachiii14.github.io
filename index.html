@@ -73,7 +73,7 @@ h1 { font: 800 clamp(3.4rem, 11vw, 8rem)/.92 var(--display); letter-spacing: -.0
 .pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--pink); border: 2px solid var(--ink); display: inline-block; }
 .pin span { color: var(--muted); font-weight: 500; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--ink); font-weight: 600; text-decoration: none; background: var(--white); transition: transform .15s, background .15s; }
+.btn { display: inline-block; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--ink); font-weight: 600; text-decoration: none; background: var(--white); transition: transform .15s, background .15s; }
 .btn:hover { transform: translateY(-2px); background: var(--lemon); }
 .btn.solid { background: var(--ink); color: var(--paper); }
 .btn.solid:hover { background: var(--focus); color: #fff; }
@@ -251,6 +251,21 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
 .leaflet-tile-pane { filter: grayscale(.85) brightness(1.05) contrast(.92); } /* keeps the map quiet next to the pastel page */
 .leaflet-popup-content-wrapper { border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
 
+.only-touch { display: none; }
+@media (hover: none) { .only-mouse { display: none; } .only-touch { display: inline; } }
+@media (max-width: 720px) {
+  .nav > a { white-space: nowrap; font-size: .95rem; }
+  .contours { opacity: .45; right: -150px; }
+  .hero-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-links .btn { text-align: center; padding: 12px 6px; font-size: .88rem; white-space: nowrap; }
+  .hero-links .btn:last-child:nth-child(even) { grid-column: auto; }
+  .hero > .hero-inner .hero-links .btn:nth-child(4) { grid-column: 1 / -1; }
+  .hero-links .btn.solid:first-child { grid-column: 1 / -1; }
+  .contact .hero-links .btn.solid { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  .now { transform: none; margin-top: 22px; }
+  .to-top { bottom: 14px; right: 14px; }
+}
+
 @media (max-width: 720px) {
   .map { height: 300px; box-shadow: 5px 5px 0 var(--ink); }
   .job { grid-template-columns: 1fr; }
@@ -261,6 +276,7 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
 }
 @media (max-width: 420px) {
   .nav ul li:first-child { display: none; }
+  .nav .sur { display: none; }
 }
 @media (max-width: 345px) {
   .nav { font-size: .85rem; }
@@ -282,7 +298,7 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
 <div class="progress" aria-hidden="true"></div>
 <div class="wrap">
   <header class="nav">
-    <a href="#top" aria-label="Prachi Sinha, home">Prachi Sinha</a>
+    <a href="#top" aria-label="Prachi Sinha, home">Prachi<span class="sur"> Sinha</span></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#about">About</a></li>
@@ -504,7 +520,7 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
       <div id="ranchi-map" class="map" role="region" aria-label="Map of Ranchi, Jharkhand">
         <noscript><a href="https://www.openstreetmap.org/#map=12/23.3441/85.3096">Open Ranchi on OpenStreetMap</a></noscript>
       </div>
-      <p class="note map-note">Click the map first, then use the scroll wheel to zoom.</p>
+      <p class="note map-note"><span class="only-mouse">Click the map first, then use the scroll wheel to zoom.</span><span class="only-touch">Use the + and - buttons to zoom. Scroll past the map as normal.</span></p>
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-h">
@@ -579,7 +595,8 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
     return;
   }
   var spot = [23.3441, 85.3096];
-  var map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView(spot, 12);
+  var touchOnly = window.matchMedia("(hover: none)").matches;
+  var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, dragging: !touchOnly, tap: false }).setView(spot, 12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
