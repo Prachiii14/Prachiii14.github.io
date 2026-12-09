@@ -416,6 +416,20 @@ h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.7,.
               <figure class="shot"><img src="images/study-planner.png" alt="Study Planner app" loading="lazy" onerror="this.closest('figure').remove()"></figure>
       </article>
 
+      <article class="project" data-cat="gis web">
+        <div class="body">
+          <h3>Ranchi Civic Issue Map</h3>
+          <p>People in Ranchi pin potholes, water-logging, garbage and broken street lights on a map, and back reports that already exist. A heatmap shows where problems cluster.</p>
+          <p class="built-title">Under the hood</p>
+          <ul class="built">
+            <li>A new report is checked against open reports of the same type within 50 m, and the app suggests backing the existing one instead of adding a duplicate.</li>
+            <li>One vote per person, using a salted hash of the IP address. The address itself is never stored.</li>
+            <li>Reports outside Ranchi, spam links and more than five reports an hour are refused on the server.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Leaflet</li><li>OpenStreetMap</li></ul>
+        </div>
+        <div class="links"><a href="https://ranchi-civic-map.onrender.com/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Prachiii14/ranchi-civic-map" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
       <article class="project" data-cat="gis">
         <div class="body">
           <h3>Ranchi Map Query</h3>
